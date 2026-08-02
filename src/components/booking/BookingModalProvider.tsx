@@ -151,7 +151,7 @@ function BookingModal() {
   return (
     <AnimatePresence>
       <motion.div
-        className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 px-4 py-6 backdrop-blur-sm sm:px-6"
+        className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 px-3 py-3 backdrop-blur-sm sm:px-6 sm:py-6"
         initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
         animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
         exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
@@ -172,158 +172,163 @@ function BookingModal() {
           animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
           transition={reducedMotion ? { duration: 0.15 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full max-w-2xl overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(248,250,255,0.95))] p-6 shadow-[0_35px_120px_-30px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:p-8"
+          className="relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(248,250,255,0.95))] shadow-[0_35px_120px_-30px_rgba(15,23,42,0.35)] backdrop-blur-xl"
         >
-          <button
-            ref={closeButtonRef}
-            type="button"
-            aria-label="Close booking form"
-            onClick={closeBookingModal}
-            className="absolute right-4 top-4 rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
-          >
-            <X size={20} aria-hidden="true" />
-          </button>
-
-          <div className="flex items-start gap-3">
-            <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg">
-              <Sparkles size={20} aria-hidden="true" />
+          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200/80 px-4 py-4 sm:px-8 sm:py-6">
+            <div className="flex items-start gap-3">
+              <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg">
+                <Sparkles size={20} aria-hidden="true" />
+              </div>
+              <div>
+                <h2 id="booking-modal-title" className="text-xl font-semibold text-foreground sm:text-2xl">
+                  Book your discovery call
+                </h2>
+                <p id="booking-modal-description" className="mt-2 text-sm leading-6 text-muted sm:text-base">
+                  Tell us what you need help with and we’ll reach out with a time that works for you.
+                </p>
+              </div>
             </div>
-            <div>
-              <h2 id="booking-modal-title" className="text-2xl font-semibold text-foreground sm:text-3xl">
-                Book your discovery call
-              </h2>
-              <p id="booking-modal-description" className="mt-2 text-sm leading-6 text-muted sm:text-base">
-                Tell us what you need help with and we’ll reach out with a time that works for you.
-              </p>
-            </div>
+            <button
+              ref={closeButtonRef}
+              type="button"
+              aria-label="Close booking form"
+              onClick={closeBookingModal}
+              className="rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
           </div>
 
-          <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="booking-full-name" className="mb-2 block text-sm font-medium text-foreground">
-                  Full Name
-                </label>
-                <input
-                  id="booking-full-name"
-                  name="fullName"
-                  type="text"
-                  value={formData.fullName}
-                  onChange={(event) => {
-                    setFormData((current) => ({ ...current, fullName: event.target.value }));
-                    if (errors.fullName) {
-                      setErrors((current) => ({ ...current, fullName: undefined }));
-                    }
-                  }}
-                  className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
-                  required
-                />
-                {errors.fullName ? <p className="mt-2 text-sm text-rose-600">{errors.fullName}</p> : null}
+          <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-8 sm:py-6">
+            <form onSubmit={handleSubmit} noValidate className="space-y-5">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="booking-full-name" className="mb-2 block text-sm font-medium text-foreground">
+                    Full Name
+                  </label>
+                  <input
+                    id="booking-full-name"
+                    name="fullName"
+                    type="text"
+                    value={formData.fullName}
+                    onChange={(event) => {
+                      setFormData((current) => ({ ...current, fullName: event.target.value }));
+                      if (errors.fullName) {
+                        setErrors((current) => ({ ...current, fullName: undefined }));
+                      }
+                    }}
+                    className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                    required
+                  />
+                  {errors.fullName ? <p className="mt-2 text-sm text-rose-600">{errors.fullName}</p> : null}
+                </div>
+
+                <div>
+                  <label htmlFor="booking-email" className="mb-2 block text-sm font-medium text-foreground">
+                    Email
+                  </label>
+                  <input
+                    id="booking-email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={(event) => {
+                      setFormData((current) => ({ ...current, email: event.target.value }));
+                      if (errors.email) {
+                        setErrors((current) => ({ ...current, email: undefined }));
+                      }
+                    }}
+                    className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                    required
+                  />
+                  {errors.email ? <p className="mt-2 text-sm text-rose-600">{errors.email}</p> : null}
+                </div>
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="booking-phone" className="mb-2 block text-sm font-medium text-foreground">
+                    Phone
+                  </label>
+                  <input
+                    id="booking-phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(event) => {
+                      setFormData((current) => ({ ...current, phone: event.target.value }));
+                      if (errors.phone) {
+                        setErrors((current) => ({ ...current, phone: undefined }));
+                      }
+                    }}
+                    className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                    required
+                  />
+                  {errors.phone ? <p className="mt-2 text-sm text-rose-600">{errors.phone}</p> : null}
+                </div>
+
+                <div>
+                  <label htmlFor="booking-time" className="mb-2 block text-sm font-medium text-foreground">
+                    Preferred Time for the call
+                  </label>
+                  <select
+                    id="booking-time"
+                    name="preferredTime"
+                    value={formData.preferredTime}
+                    onChange={(event) => {
+                      setFormData((current) => ({ ...current, preferredTime: event.target.value }));
+                      if (errors.preferredTime) {
+                        setErrors((current) => ({ ...current, preferredTime: undefined }));
+                      }
+                    }}
+                    className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                    required
+                  >
+                    <option value="">Select a time</option>
+                    <option value="Morning">Morning</option>
+                    <option value="Afternoon">Afternoon</option>
+                    <option value="Evening">Evening</option>
+                  </select>
+                  {errors.preferredTime ? <p className="mt-2 text-sm text-rose-600">{errors.preferredTime}</p> : null}
+                </div>
               </div>
 
               <div>
-                <label htmlFor="booking-email" className="mb-2 block text-sm font-medium text-foreground">
-                  Email
+                <label htmlFor="booking-message" className="mb-2 block text-sm font-medium text-foreground">
+                  Message / What do you need help with?
                 </label>
-                <input
-                  id="booking-email"
-                  name="email"
-                  type="email"
-                  value={formData.email}
+                <textarea
+                  id="booking-message"
+                  name="message"
+                  rows={4}
+                  value={formData.message}
                   onChange={(event) => {
-                    setFormData((current) => ({ ...current, email: event.target.value }));
-                    if (errors.email) {
-                      setErrors((current) => ({ ...current, email: undefined }));
-                    }
+                    setFormData((current) => ({ ...current, message: event.target.value }));
                   }}
-                  className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
-                  required
+                  className="min-h-[112px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                  placeholder="Share a bit about your goals, challenge, or what you’d like to automate."
                 />
-                {errors.email ? <p className="mt-2 text-sm text-rose-600">{errors.email}</p> : null}
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="booking-phone" className="mb-2 block text-sm font-medium text-foreground">
-                  Phone
-                </label>
-                <input
-                  id="booking-phone"
-                  name="phone"
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(event) => {
-                    setFormData((current) => ({ ...current, phone: event.target.value }));
-                    if (errors.phone) {
-                      setErrors((current) => ({ ...current, phone: undefined }));
-                    }
-                  }}
-                  className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
-                  required
-                />
-                {errors.phone ? <p className="mt-2 text-sm text-rose-600">{errors.phone}</p> : null}
               </div>
 
-              <div>
-                <label htmlFor="booking-time" className="mb-2 block text-sm font-medium text-foreground">
-                  Preferred Time for the call
-                </label>
-                <select
-                  id="booking-time"
-                  name="preferredTime"
-                  value={formData.preferredTime}
-                  onChange={(event) => {
-                    setFormData((current) => ({ ...current, preferredTime: event.target.value }));
-                    if (errors.preferredTime) {
-                      setErrors((current) => ({ ...current, preferredTime: undefined }));
-                    }
-                  }}
-                  className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
-                  required
+              {message ? (
+                <div
+                  className={`rounded-2xl border px-4 py-3 text-sm ${status === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-rose-200 bg-rose-50 text-rose-700"}`}
+                  role="status"
                 >
-                  <option value="">Select a time</option>
-                  <option value="Morning">Morning</option>
-                  <option value="Afternoon">Afternoon</option>
-                  <option value="Evening">Evening</option>
-                </select>
-                {errors.preferredTime ? <p className="mt-2 text-sm text-rose-600">{errors.preferredTime}</p> : null}
+                  {status === "success" ? <div className="flex items-start gap-2"><CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" /> <span>{message}</span></div> : <span>{message}</span>}
+                </div>
+              ) : null}
+
+              <div className="sticky bottom-0 z-10 border-t border-slate-200/80 bg-gradient-to-t from-white via-white/96 to-white/70 pt-4">
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm font-medium text-slate-600">Free 30-minute call · No obligation</p>
+                  <button type="submit" className={buttonClasses("cta", "w-full sm:w-auto")} disabled={status === "submitting"}>
+                    {status === "submitting" ? "Sending…" : "Request My Call"}
+                  </button>
+                </div>
               </div>
-            </div>
-
-            <div>
-              <label htmlFor="booking-message" className="mb-2 block text-sm font-medium text-foreground">
-                Message / What do you need help with?
-              </label>
-              <textarea
-                id="booking-message"
-                name="message"
-                rows={4}
-                value={formData.message}
-                onChange={(event) => {
-                  setFormData((current) => ({ ...current, message: event.target.value }));
-                }}
-                className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
-                placeholder="Share a bit about your goals, challenge, or what you’d like to automate."
-              />
-            </div>
-
-            {message ? (
-              <div
-                className={`rounded-2xl border px-4 py-3 text-sm ${status === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-rose-200 bg-rose-50 text-rose-700"}`}
-                role="status"
-              >
-                {status === "success" ? <div className="flex items-start gap-2"><CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" /> <span>{message}</span></div> : <span>{message}</span>}
-              </div>
-            ) : null}
-
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-sm font-medium text-slate-600">Free 30-minute call · No obligation</p>
-              <button type="submit" className={buttonClasses("cta", "w-full sm:w-auto")} disabled={status === "submitting"}>
-                {status === "submitting" ? "Sending…" : "Request My Call"}
-              </button>
-            </div>
-          </form>
+            </form>
+          </div>
         </motion.div>
       </motion.div>
     </AnimatePresence>
@@ -344,15 +349,25 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
   }, []);
 
   useEffect(() => {
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
     if (!isOpen) {
       window.requestAnimationFrame(() => {
         lastFocusedElementRef.current?.focus();
       });
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
       return;
     }
 
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
   }, [isOpen]);
 
   const value = useMemo(

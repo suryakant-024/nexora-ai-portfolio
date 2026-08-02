@@ -22,7 +22,7 @@ export default function DashboardShowcase() {
         <SectionHeading
           eyebrow="Live Dashboard"
           title="Finally, See Your Whole Business in One Place"
-          subtitle="When your data lives in five different tools, you never get the full picture — and you make decisions half-blind. Nexora AI pulls every lead, conversation, and booking into one live dashboard that updates itself. Revenue, response times, appointments, and where your best leads come from — all in real time, no spreadsheets required."
+          subtitle="When your data lives in five different tools, you never get the full picture — and you make decisions half-blind. Suryakant Automation pulls every lead, conversation, and booking into one live dashboard that updates itself. Revenue, response times, appointments, and where your best leads come from — all in real time, no spreadsheets required."
         />
 
         <motion.div

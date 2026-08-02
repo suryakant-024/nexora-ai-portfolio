@@ -1,6 +1,6 @@
-export const SITE_NAME = "Nexora AI";
+export const SITE_NAME = "Suryakant Automation";
 
-export const THEME_STORAGE_KEY = "nexora-theme";
+export const THEME_STORAGE_KEY = "suryakant-theme";
 
 export const NAV_LINKS = [
   { label: "Home", href: "/#home" },
@@ -117,7 +117,7 @@ export const SERVICE_DETAILS: Record<string, ServiceDetail> = {
     subheading:
       "Conversational AI that qualifies leads, answers questions, and works around the clock — so no inquiry ever goes unanswered.",
     paragraphs: [
-      "Nexora AI chatbots handle the first — and often most repetitive — conversation with every visitor: answering FAQs, qualifying intent, and collecting the details your team needs, instantly and in your brand's voice.",
+      "Suryakant Automation chatbots handle the first — and often most repetitive — conversation with every visitor: answering FAQs, qualifying intent, and collecting the details your team needs, instantly and in your brand's voice.",
       "Most businesses lose leads simply because nobody was available to reply fast enough. A prospect who has to wait even a few minutes for a response is far more likely to look elsewhere. An AI chatbot closes that gap completely, engaging every visitor the moment they arrive, at 2pm or 2am.",
       "We design a chatbot trained on your business — your services, pricing structure, and common objections — then connect it to your website, WhatsApp, or both. Conversations are logged automatically to your CRM, and anything the AI can't resolve is escalated to your team with full context, so nothing falls through the cracks.",
     ],
@@ -397,7 +397,7 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Alina Torres",
     role: "Founder, Northfield & Co",
     quote:
-      "Nexora AI took over our follow-ups completely. Leads that used to sit in an inbox for days now get a reply in seconds.",
+      "Suryakant Automation took over our follow-ups completely. Leads that used to sit in an inbox for days now get a reply in seconds.",
   },
   {
     name: "Marcus Webb",

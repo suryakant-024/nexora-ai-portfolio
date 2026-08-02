@@ -13,7 +13,7 @@ export default function Services() {
         <SectionHeading
           eyebrow="What We Automate"
           title="One Connected System, From First Message to Final Invoice"
-          subtitle="Most businesses lose time — and customers — stitching together separate tools that don't share data. Nexora AI connects the whole journey: lead capture, instant follow-ups, booking, CRM, and reporting, all in one system that runs itself. Nothing slips through the cracks, and your team stays focused on the work that actually grows revenue."
+          subtitle="Most businesses lose time — and customers — stitching together separate tools that don't share data. Suryakant Automation connects the whole journey: lead capture, instant follow-ups, booking, CRM, and reporting, all in one system that runs itself. Nothing slips through the cracks, and your team stays focused on the work that actually grows revenue."
         />
 
         <motion.div

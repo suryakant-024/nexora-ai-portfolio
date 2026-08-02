@@ -35,7 +35,7 @@ export default function DemoPage() {
               variants={fadeUp}
               className="mt-6 text-4xl font-semibold leading-tight text-foreground sm:text-5xl lg:text-6xl"
             >
-              See Nexora AI in Action
+              See Suryakant Automation in Action
             </motion.h1>
 
             <motion.p

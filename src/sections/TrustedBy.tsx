@@ -16,7 +16,7 @@ export default function TrustedBy() {
   return (
     <section aria-label="Trusted by" className="border-y border-foreground/5 py-10">
       <p className="mb-6 text-center text-xs uppercase tracking-[0.2em] text-muted-2">
-        Trusted by teams automating with Nexora AI
+        Trusted by teams automating with Suryakant Automation
       </p>
 
       <div className="marquee-fade overflow-hidden">

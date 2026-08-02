@@ -18,8 +18,8 @@ const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
 });
 
-const SITE_URL = "https://nexoraai.com";
-const SITE_TITLE = "Nexora AI — AI Automation Systems for Modern Businesses";
+const SITE_URL = "https://suryakantautomation.com";
+const SITE_TITLE = "Suryakant Automation — AI Automation Systems for Modern Businesses";
 const SITE_DESCRIPTION =
   "We build AI-powered automation systems using AI and n8n that handle lead generation, follow-ups, WhatsApp communication, appointment scheduling, CRM management, reporting, and customer support.";
 
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    template: "%s — Nexora AI",
+    template: "%s — Suryakant Automation",
   },
   description: SITE_DESCRIPTION,
   keywords: [
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
       "Build AI systems that grow your business while you sleep — lead gen, follow-ups, WhatsApp, scheduling, CRM, and support automated with AI + n8n.",
     type: "website",
     url: SITE_URL,
-    siteName: "Nexora AI",
+    siteName: "Suryakant Automation",
   },
   twitter: {
     card: "summary_large_image",

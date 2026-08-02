@@ -12,7 +12,7 @@ export default function Testimonials() {
         <SectionHeading
           eyebrow="Testimonials"
           title="Loved by the teams who use it daily."
-          subtitle="Real feedback style from the kind of businesses Nexora AI is built for."
+          subtitle="Real feedback style from the kind of businesses Suryakant Automation is built for."
         />
       </div>
 

@@ -77,7 +77,7 @@ export default function ServiceDetailContent({ service, imageSrc }: ServiceDetai
         >
           <Image
             src={imageSrc}
-            alt={`${service.title} dashboard preview — Nexora AI`}
+            alt={`${service.title} dashboard preview — Suryakant Automation`}
             fill
             priority
             sizes="(min-width: 1024px) 56rem, 100vw"

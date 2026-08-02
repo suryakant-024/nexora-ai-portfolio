@@ -53,7 +53,7 @@ function FounderPhoto({ sizes, className = "" }: { sizes: string; className?: st
       <div className="relative h-full w-full overflow-hidden rounded-[calc(1.5rem-3px)] bg-surface">
         <Image
           src="/founder.jpg"
-          alt="Suryakant — founder, Nexora AI"
+          alt="Suryakant — founder, Suryakant Automation"
           width={1122}
           height={1402}
           priority

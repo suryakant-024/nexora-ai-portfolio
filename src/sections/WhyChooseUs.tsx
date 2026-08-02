@@ -94,7 +94,7 @@ export default function WhyChooseUs() {
               variants={fadeUp}
               className="absolute right-6 top-6 z-10 flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-violet-700 shadow-md"
             >
-              <Zap size={12} aria-hidden="true" /> With Nexora AI
+              <Zap size={12} aria-hidden="true" /> With Suryakant Automation
             </motion.span>
 
             <div className="relative z-10">

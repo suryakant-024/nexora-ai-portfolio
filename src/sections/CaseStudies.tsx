@@ -15,7 +15,7 @@ export default function CaseStudies() {
         <SectionHeading
           eyebrow="Case Studies"
           title="The Kind of Results Automation Delivers"
-          subtitle="These are illustrative examples of what businesses typically gain in the first few months of automating their operations — faster response times, recovered leads, and hours handed back to the team. As Nexora AI works with more clients, real results will take their place here."
+          subtitle="These are illustrative examples of what businesses typically gain in the first few months of automating their operations — faster response times, recovered leads, and hours handed back to the team. As Suryakant Automation works with more clients, real results will take their place here."
         />
 
         <motion.div
