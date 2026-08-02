@@ -172,18 +172,18 @@ function BookingModal() {
           animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
           transition={reducedMotion ? { duration: 0.15 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="relative flex min-h-0 max-h-[90dvh] w-full max-w-[min(560px,calc(100%-2rem))] flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(248,250,255,0.95))] shadow-[0_35px_120px_-30px_rgba(15,23,42,0.35)] backdrop-blur-xl dark:border-slate-700 dark:bg-slate-950/95"
+          className="relative flex min-h-0 max-h-[90dvh] w-full max-w-[min(560px,calc(100%-2rem))] flex-col overflow-hidden rounded-[2rem] border border-[color:var(--color-border-glass)] bg-[linear-gradient(135deg,var(--color-surface-strong-glass),var(--color-surface-2))] text-[color:var(--color-foreground)] shadow-[0_35px_120px_-30px_rgba(15,23,42,0.35)] backdrop-blur-xl"
         >
-          <div className="flex shrink-0 flex-col gap-4 border-b border-slate-200/80 px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-7 sm:py-6">
+          <div className="flex shrink-0 flex-col gap-4 border-b border-[color:var(--color-border-glass)] px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-7 sm:py-6">
             <div className="flex items-start gap-3">
               <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg">
                 <Sparkles size={20} aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h2 id="booking-modal-title" className="text-xl font-semibold text-foreground sm:text-2xl">
+                <h2 id="booking-modal-title" className="text-xl font-semibold text-[color:var(--color-foreground)] sm:text-2xl">
                   Book your discovery call
                 </h2>
-                <p id="booking-modal-description" className="mt-2 text-sm leading-6 text-muted dark:text-muted-2 sm:text-base">
+                <p id="booking-modal-description" className="mt-2 text-sm leading-6 text-[color:var(--color-muted)] sm:text-base">
                   Tell us what you need help with and we’ll reach out with a time that works for you.
                 </p>
               </div>
@@ -193,17 +193,17 @@ function BookingModal() {
               type="button"
               aria-label="Close booking form"
               onClick={closeBookingModal}
-              className="rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="rounded-full p-2 text-[color:var(--color-muted)] transition-colors hover:bg-[color:var(--color-surface-2)] hover:text-[color:var(--color-foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
             >
               <X size={20} aria-hidden="true" />
             </button>
           </div>
 
-          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-5 pb-6 sm:px-7 sm:py-6 sm:pb-7">
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="booking-full-name" className="mb-2 block text-sm font-medium text-foreground">
+                  <label htmlFor="booking-full-name" className="mb-2 block text-sm font-medium text-[color:var(--color-foreground)]">
                     Full Name
                   </label>
                   <input
@@ -217,14 +217,14 @@ function BookingModal() {
                         setErrors((current) => ({ ...current, fullName: undefined }));
                       }
                     }}
-                    className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-muted dark:border-slate-700 dark:bg-slate-950/95 dark:text-foreground dark:placeholder:text-muted-2 focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
                     required
                   />
                   {errors.fullName ? <p className="mt-2 text-sm text-rose-600">{errors.fullName}</p> : null}
                 </div>
 
                 <div>
-                  <label htmlFor="booking-email" className="mb-2 block text-sm font-medium text-foreground">
+                  <label htmlFor="booking-email" className="mb-2 block text-sm font-medium text-[color:var(--color-foreground)]">
                     Email
                   </label>
                   <input
@@ -238,7 +238,7 @@ function BookingModal() {
                         setErrors((current) => ({ ...current, email: undefined }));
                       }
                     }}
-                    className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-muted dark:border-slate-700 dark:bg-slate-950/95 dark:text-foreground dark:placeholder:text-muted-2 focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
                     required
                   />
                   {errors.email ? <p className="mt-2 text-sm text-rose-600">{errors.email}</p> : null}
@@ -247,7 +247,7 @@ function BookingModal() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label htmlFor="booking-phone" className="mb-2 block text-sm font-medium text-foreground">
+                  <label htmlFor="booking-phone" className="mb-2 block text-sm font-medium text-[color:var(--color-foreground)]">
                     Phone
                   </label>
                   <input
@@ -261,14 +261,14 @@ function BookingModal() {
                         setErrors((current) => ({ ...current, phone: undefined }));
                       }
                     }}
-                    className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-muted dark:border-slate-700 dark:bg-slate-950/95 dark:text-foreground dark:placeholder:text-muted-2 focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
                     required
                   />
                   {errors.phone ? <p className="mt-2 text-sm text-rose-600">{errors.phone}</p> : null}
                 </div>
 
                 <div>
-                  <label htmlFor="booking-time" className="mb-2 block text-sm font-medium text-foreground">
+                  <label htmlFor="booking-time" className="mb-2 block text-sm font-medium text-[color:var(--color-foreground)]">
                     Preferred Time for the call
                   </label>
                   <select
@@ -281,7 +281,7 @@ function BookingModal() {
                         setErrors((current) => ({ ...current, preferredTime: undefined }));
                       }
                     }}
-                    className="min-h-[48px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-muted dark:border-slate-700 dark:bg-slate-950/95 dark:text-foreground dark:placeholder:text-muted-2 focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
                     required
                   >
                     <option value="">Select a time</option>
@@ -294,7 +294,7 @@ function BookingModal() {
               </div>
 
               <div>
-                <label htmlFor="booking-message" className="mb-2 block text-sm font-medium text-foreground">
+                <label htmlFor="booking-message" className="mb-2 block text-sm font-medium text-[color:var(--color-foreground)]">
                   Message / What do you need help with?
                 </label>
                 <textarea
@@ -305,7 +305,7 @@ function BookingModal() {
                   onChange={(event) => {
                     setFormData((current) => ({ ...current, message: event.target.value }));
                   }}
-                  className="min-h-[112px] w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition placeholder:text-muted dark:border-slate-700 dark:bg-slate-950/95 dark:text-foreground dark:placeholder:text-muted-2 focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                  className="min-h-[112px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
                   placeholder="Share a bit about your goals, challenge, or what you’d like to automate."
                 />
               </div>
@@ -319,9 +319,9 @@ function BookingModal() {
                 </div>
               ) : null}
 
-              <div className="sticky bottom-0 z-10 border-t border-slate-200/80 bg-gradient-to-t from-white via-white/96 to-white/70 pt-4 dark:border-slate-700 dark:from-slate-950 dark:via-slate-950/95 dark:to-slate-950/90">
+              <div className="mt-6 border-t border-[color:var(--color-border-glass)] pt-4">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm font-medium text-muted dark:text-muted-2">Free 30-minute call · No obligation</p>
+                  <p className="text-sm font-medium text-[color:var(--color-muted)]">Free 30-minute call · No obligation</p>
                   <button type="submit" className={buttonClasses("cta", "w-full sm:w-auto")} disabled={status === "submitting"}>
                     {status === "submitting" ? "Sending…" : "Request My Call"}
                   </button>
