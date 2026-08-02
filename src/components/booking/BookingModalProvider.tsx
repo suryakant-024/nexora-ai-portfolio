@@ -172,14 +172,14 @@ function BookingModal() {
           animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
           exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
           transition={reducedMotion ? { duration: 0.15 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(248,250,255,0.95))] shadow-[0_35px_120px_-30px_rgba(15,23,42,0.35)] backdrop-blur-xl"
+          className="relative flex min-h-0 max-h-[90dvh] w-full max-w-[min(560px,calc(100%-2rem))] flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(248,250,255,0.95))] shadow-[0_35px_120px_-30px_rgba(15,23,42,0.35)] backdrop-blur-xl"
         >
-          <div className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-200/80 px-4 py-4 sm:px-8 sm:py-6">
+          <div className="flex shrink-0 flex-col gap-4 border-b border-slate-200/80 px-5 py-5 sm:flex-row sm:items-start sm:justify-between sm:px-7 sm:py-6">
             <div className="flex items-start gap-3">
               <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg">
                 <Sparkles size={20} aria-hidden="true" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <h2 id="booking-modal-title" className="text-xl font-semibold text-foreground sm:text-2xl">
                   Book your discovery call
                 </h2>
@@ -199,7 +199,7 @@ function BookingModal() {
             </button>
           </div>
 
-          <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-8 sm:py-6">
+          <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7 sm:py-6">
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
