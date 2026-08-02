@@ -350,6 +350,11 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
   useEffect(() => {
     const previousBodyOverflow = document.body.style.overflow;
     const previousHtmlOverflow = document.documentElement.style.overflow;
+    const previousBodyPosition = document.body.style.position;
+    const previousBodyTop = document.body.style.top;
+    const previousBodyLeft = document.body.style.left;
+    const previousBodyWidth = document.body.style.width;
+    const previousScrollY = window.scrollY;
 
     if (!isOpen) {
       window.requestAnimationFrame(() => {
@@ -357,15 +362,32 @@ export function BookingModalProvider({ children }: { children: React.ReactNode }
       });
       document.body.style.overflow = previousBodyOverflow;
       document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.position = previousBodyPosition;
+      document.body.style.top = previousBodyTop;
+      document.body.style.left = previousBodyLeft;
+      document.body.style.width = previousBodyWidth;
+      window.__resumeLenis?.();
+      window.scrollTo({ top: previousScrollY, behavior: "auto" });
       return;
     }
 
+    window.__pauseLenis?.();
     document.body.style.overflow = "hidden";
     document.documentElement.style.overflow = "hidden";
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${previousScrollY}px`;
+    document.body.style.left = "0";
+    document.body.style.width = "100%";
 
     return () => {
       document.body.style.overflow = previousBodyOverflow;
       document.documentElement.style.overflow = previousHtmlOverflow;
+      document.body.style.position = previousBodyPosition;
+      document.body.style.top = previousBodyTop;
+      document.body.style.left = previousBodyLeft;
+      document.body.style.width = previousBodyWidth;
+      window.__resumeLenis?.();
+      window.scrollTo({ top: previousScrollY, behavior: "auto" });
     };
   }, [isOpen]);
 
