@@ -1,0 +1,380 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "framer-motion";
+import { CheckCircle2, Sparkles, X } from "lucide-react";
+import { buttonClasses } from "@/components/ui/Button";
+import { useReducedMotion } from "@/lib/hooks";
+
+interface BookingModalContextValue {
+  openBookingModal: () => void;
+  closeBookingModal: () => void;
+}
+
+const BookingModalContext = createContext<BookingModalContextValue | undefined>(undefined);
+
+const FORM_ENDPOINT = "https://formspree.io/f/mvzejlwd";
+
+const initialFormState = {
+  fullName: "",
+  email: "",
+  phone: "",
+  preferredTime: "",
+  message: "",
+};
+
+function BookingModal() {
+  const { closeBookingModal } = useBookingModal();
+  const reducedMotion = useReducedMotion();
+  const [formData, setFormData] = useState(initialFormState);
+  const [errors, setErrors] = useState<Partial<Record<keyof typeof initialFormState, string>>>({});
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [message, setMessage] = useState("");
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    closeButtonRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeBookingModal();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const modal = modalRef.current;
+      if (!modal) return;
+
+      const focusable = modal.querySelectorAll<HTMLElement>(
+        "input:not([disabled]), textarea:not([disabled]), select:not([disabled]), button:not([disabled]), [href], [tabindex]:not([tabindex='-1'])"
+      );
+
+      if (focusable.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [closeBookingModal]);
+
+  const validate = () => {
+    const nextErrors: Partial<Record<keyof typeof initialFormState, string>> = {};
+
+    if (!formData.fullName.trim()) {
+      nextErrors.fullName = "Please enter your full name.";
+    }
+
+    if (!formData.email.trim()) {
+      nextErrors.email = "Please enter your email address.";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      nextErrors.email = "Please enter a valid email address.";
+    }
+
+    if (!formData.phone.trim()) {
+      nextErrors.phone = "Please enter your phone number.";
+    }
+
+    if (!formData.preferredTime) {
+      nextErrors.preferredTime = "Please choose a preferred time.";
+    }
+
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
+  };
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setStatus("submitting");
+    setMessage("");
+
+    if (!validate()) {
+      setStatus("error");
+      setMessage("Please correct the highlighted fields and try again.");
+      return;
+    }
+
+    try {
+      const form = event.currentTarget;
+      const formDataPayload = new FormData(form);
+      const response = await fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+        },
+        body: formDataPayload,
+      });
+
+      if (response.ok) {
+        setFormData(initialFormState);
+        setErrors({});
+        setStatus("success");
+        setMessage("Thanks! We’ve received your request and will reach out shortly to confirm your call.");
+        form.reset();
+      } else {
+        setStatus("error");
+        setMessage("Something went wrong while sending your request. Please try again in a moment.");
+      }
+    } catch {
+      setStatus("error");
+      setMessage("We couldn’t reach the booking service right now. Please try again in a moment.");
+    }
+  };
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        className="fixed inset-0 z-[80] flex items-center justify-center bg-slate-950/70 px-4 py-6 backdrop-blur-sm sm:px-6"
+        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+        animate={reducedMotion ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+        exit={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.97 }}
+        transition={reducedMotion ? { duration: 0.15 } : { duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            closeBookingModal();
+          }
+        }}
+      >
+        <motion.div
+          ref={modalRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="booking-modal-title"
+          aria-describedby="booking-modal-description"
+          initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
+          animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+          exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.98 }}
+          transition={reducedMotion ? { duration: 0.15 } : { duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full max-w-2xl overflow-hidden rounded-[2rem] border border-white/70 bg-[linear-gradient(135deg,rgba(255,255,255,0.98),rgba(248,250,255,0.95))] p-6 shadow-[0_35px_120px_-30px_rgba(15,23,42,0.35)] backdrop-blur-xl sm:p-8"
+        >
+          <button
+            ref={closeButtonRef}
+            type="button"
+            aria-label="Close booking form"
+            onClick={closeBookingModal}
+            className="absolute right-4 top-4 rounded-full p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-400"
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+
+          <div className="flex items-start gap-3">
+            <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-lg">
+              <Sparkles size={20} aria-hidden="true" />
+            </div>
+            <div>
+              <h2 id="booking-modal-title" className="text-2xl font-semibold text-foreground sm:text-3xl">
+                Book your discovery call
+              </h2>
+              <p id="booking-modal-description" className="mt-2 text-sm leading-6 text-muted sm:text-base">
+                Tell us what you need help with and we’ll reach out with a time that works for you.
+              </p>
+            </div>
+          </div>
+
+          <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="booking-full-name" className="mb-2 block text-sm font-medium text-foreground">
+                  Full Name
+                </label>
+                <input
+                  id="booking-full-name"
+                  name="fullName"
+                  type="text"
+                  value={formData.fullName}
+                  onChange={(event) => {
+                    setFormData((current) => ({ ...current, fullName: event.target.value }));
+                    if (errors.fullName) {
+                      setErrors((current) => ({ ...current, fullName: undefined }));
+                    }
+                  }}
+                  className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                  required
+                />
+                {errors.fullName ? <p className="mt-2 text-sm text-rose-600">{errors.fullName}</p> : null}
+              </div>
+
+              <div>
+                <label htmlFor="booking-email" className="mb-2 block text-sm font-medium text-foreground">
+                  Email
+                </label>
+                <input
+                  id="booking-email"
+                  name="email"
+                  type="email"
+                  value={formData.email}
+                  onChange={(event) => {
+                    setFormData((current) => ({ ...current, email: event.target.value }));
+                    if (errors.email) {
+                      setErrors((current) => ({ ...current, email: undefined }));
+                    }
+                  }}
+                  className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                  required
+                />
+                {errors.email ? <p className="mt-2 text-sm text-rose-600">{errors.email}</p> : null}
+              </div>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label htmlFor="booking-phone" className="mb-2 block text-sm font-medium text-foreground">
+                  Phone
+                </label>
+                <input
+                  id="booking-phone"
+                  name="phone"
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(event) => {
+                    setFormData((current) => ({ ...current, phone: event.target.value }));
+                    if (errors.phone) {
+                      setErrors((current) => ({ ...current, phone: undefined }));
+                    }
+                  }}
+                  className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                  required
+                />
+                {errors.phone ? <p className="mt-2 text-sm text-rose-600">{errors.phone}</p> : null}
+              </div>
+
+              <div>
+                <label htmlFor="booking-time" className="mb-2 block text-sm font-medium text-foreground">
+                  Preferred Time for the call
+                </label>
+                <select
+                  id="booking-time"
+                  name="preferredTime"
+                  value={formData.preferredTime}
+                  onChange={(event) => {
+                    setFormData((current) => ({ ...current, preferredTime: event.target.value }));
+                    if (errors.preferredTime) {
+                      setErrors((current) => ({ ...current, preferredTime: undefined }));
+                    }
+                  }}
+                  className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                  required
+                >
+                  <option value="">Select a time</option>
+                  <option value="Morning">Morning</option>
+                  <option value="Afternoon">Afternoon</option>
+                  <option value="Evening">Evening</option>
+                </select>
+                {errors.preferredTime ? <p className="mt-2 text-sm text-rose-600">{errors.preferredTime}</p> : null}
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="booking-message" className="mb-2 block text-sm font-medium text-foreground">
+                Message / What do you need help with?
+              </label>
+              <textarea
+                id="booking-message"
+                name="message"
+                rows={4}
+                value={formData.message}
+                onChange={(event) => {
+                  setFormData((current) => ({ ...current, message: event.target.value }));
+                }}
+                className="w-full rounded-2xl border border-slate-200 bg-white/90 px-4 py-3 text-sm text-slate-700 shadow-sm outline-none transition focus:border-accent-400 focus:ring-2 focus:ring-accent-200"
+                placeholder="Share a bit about your goals, challenge, or what you’d like to automate."
+              />
+            </div>
+
+            {message ? (
+              <div
+                className={`rounded-2xl border px-4 py-3 text-sm ${status === "success" ? "border-emerald-200 bg-emerald-50 text-emerald-700" : "border-rose-200 bg-rose-50 text-rose-700"}`}
+                role="status"
+              >
+                {status === "success" ? <div className="flex items-start gap-2"><CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" /> <span>{message}</span></div> : <span>{message}</span>}
+              </div>
+            ) : null}
+
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm font-medium text-slate-600">Free 30-minute call · No obligation</p>
+              <button type="submit" className={buttonClasses("cta", "w-full sm:w-auto")} disabled={status === "submitting"}>
+                {status === "submitting" ? "Sending…" : "Request My Call"}
+              </button>
+            </div>
+          </form>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+export function BookingModalProvider({ children }: { children: React.ReactNode }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const lastFocusedElementRef = useRef<HTMLElement | null>(null);
+
+  const openBookingModal = useCallback(() => {
+    lastFocusedElementRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setIsOpen(true);
+  }, []);
+
+  const closeBookingModal = useCallback(() => {
+    setIsOpen(false);
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) {
+      window.requestAnimationFrame(() => {
+        lastFocusedElementRef.current?.focus();
+      });
+      document.body.style.overflow = "";
+      return;
+    }
+
+    document.body.style.overflow = "hidden";
+  }, [isOpen]);
+
+  const value = useMemo(
+    () => ({
+      openBookingModal,
+      closeBookingModal,
+    }),
+    [closeBookingModal, openBookingModal]
+  );
+
+  return (
+    <BookingModalContext.Provider value={value}>
+      {children}
+      {isOpen ? createPortal(<BookingModal />, document.body) : null}
+    </BookingModalContext.Provider>
+  );
+}
+
+export function useBookingModal() {
+  const context = useContext(BookingModalContext);
+  if (!context) {
+    throw new Error("useBookingModal must be used within a BookingModalProvider");
+  }
+  return context;
+}
