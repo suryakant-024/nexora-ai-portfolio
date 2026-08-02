@@ -217,7 +217,7 @@ function BookingModal() {
                         setErrors((current) => ({ ...current, fullName: undefined }));
                       }
                     }}
-                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
+                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)] dark:bg-[color:var(--color-surface-2)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
                     required
                   />
                   {errors.fullName ? <p className="mt-2 text-sm text-rose-600">{errors.fullName}</p> : null}
@@ -238,7 +238,7 @@ function BookingModal() {
                         setErrors((current) => ({ ...current, email: undefined }));
                       }
                     }}
-                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
+                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)] dark:bg-[color:var(--color-surface-2)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
                     required
                   />
                   {errors.email ? <p className="mt-2 text-sm text-rose-600">{errors.email}</p> : null}
@@ -261,7 +261,7 @@ function BookingModal() {
                         setErrors((current) => ({ ...current, phone: undefined }));
                       }
                     }}
-                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
+                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)] dark:bg-[color:var(--color-surface-2)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
                     required
                   />
                   {errors.phone ? <p className="mt-2 text-sm text-rose-600">{errors.phone}</p> : null}
@@ -281,7 +281,7 @@ function BookingModal() {
                         setErrors((current) => ({ ...current, preferredTime: undefined }));
                       }
                     }}
-                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
+                    className="min-h-[48px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)] dark:bg-[color:var(--color-surface-2)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
                     required
                   >
                     <option value="">Select a time</option>
@@ -305,7 +305,7 @@ function BookingModal() {
                   onChange={(event) => {
                     setFormData((current) => ({ ...current, message: event.target.value }));
                   }}
-                  className="min-h-[112px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)]"
+                  className="min-h-[112px] w-full rounded-2xl border border-[color:var(--color-border-glass)] bg-[color:var(--color-surface)] px-4 py-3 text-sm text-[color:var(--color-foreground)] shadow-sm outline-none transition placeholder:text-[color:var(--color-muted)] focus:border-[color:var(--color-accent-400)] focus:ring-2 focus:ring-[color:var(--color-accent-glow)] dark:bg-[color:var(--color-surface-2)] dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.14)]"
                   placeholder="Share a bit about your goals, challenge, or what you’d like to automate."
                 />
               </div>
@@ -320,8 +320,7 @@ function BookingModal() {
               ) : null}
 
               <div className="mt-6 border-t border-[color:var(--color-border-glass)] pt-4">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <p className="text-sm font-medium text-[color:var(--color-muted)]">Free 30-minute call · No obligation</p>
+                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-end">
                   <button type="submit" className={buttonClasses("cta", "w-full sm:w-auto")} disabled={status === "submitting"}>
                     {status === "submitting" ? "Sending…" : "Request My Call"}
                   </button>
