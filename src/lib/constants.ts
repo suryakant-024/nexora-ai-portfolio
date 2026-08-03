@@ -512,8 +512,8 @@ export const SOCIAL_LINKS: { icon: SocialIcon; href: string; label: string }[] =
 
 export const CONTACT_INFO = {
   email: "jnvsuryakant@gmail.com",
-  phone: "+91 98011 14191",
-  phoneHref: "+919801114191",
+  phone: "+91 7658088260",
+  phoneHref: "+917658088260",
   location: "Remote-first · Serving clients worldwide",
 };
 
